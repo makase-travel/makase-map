@@ -49,11 +49,34 @@
   .hero-title { font-size: clamp(24px, 5vw, 34px); font-weight: 700; line-height: 1.25; letter-spacing: -0.025em; margin-bottom: 10px; }
   .hero-desc { font-size: 14px; color: var(--gray-dark); line-height: 1.65; }
   .controls { max-width: 760px; margin: 0 auto 20px; padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
+  .search-box { position: relative; display: flex; align-items: center; gap: 8px; }
+  .search-input-wrap { position: relative; flex: 1; display: flex; align-items: center; }
+  .search-icon { position: absolute; left: 14px; width: 17px; height: 17px; color: var(--gray-mid); pointer-events: none; }
   .search-input {
-    width: 100%; background: var(--bg-sub); border: 1px solid transparent; border-radius: 12px;
-    padding: 12px 16px; font-size: 15px; color: var(--black); outline: none; transition: border-color 0.2s, background 0.2s;
+    width: 100%; background: var(--bg-sub); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 38px 12px 40px; font-size: 16px; line-height: 1.4; color: var(--black); outline: none;
+    -webkit-appearance: none; appearance: none; transition: border-color 0.2s, background 0.2s;
   }
-  .search-input:focus { background: var(--white); border-color: var(--black); }
+  .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .search-input::placeholder { color: var(--gray-mid); font-size: 14px; }
+  .search-input:focus { background: var(--white); border-color: var(--orange); box-shadow: 0 0 0 3px rgba(204, 122, 0, 0.12); }
+  .search-clear {
+    position: absolute; right: 10px; width: 24px; height: 24px; border: none; border-radius: 50%;
+    background: #d1d1d6; color: var(--white); font-size: 16px; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .search-clear[hidden] { display: none; }
+  .search-submit {
+    appearance: none; border: none; background: var(--black); color: var(--white);
+    font-size: 14px; font-weight: 600; padding: 12px 18px; border-radius: 12px; white-space: nowrap; cursor: pointer;
+  }
+  .search-submit:hover { background: var(--orange); }
+  .search-status {
+    padding: 9px 14px; background: var(--bg-sub); border-radius: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--gray-dark);
+  }
+  .search-status[hidden] { display: none; }
+  .search-status-reset { appearance: none; border: none; background: none; color: var(--orange); font-size: 12px; font-weight: 700; cursor: pointer; }
   .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
   .filter-btn {
     background: var(--white); color: var(--gray-dark); border: 1px solid var(--border);
@@ -75,17 +98,32 @@
   .section-date { color: var(--orange); }
   .section-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gray-mid); }
   .section-title { font-size: 20px; font-weight: 700; line-height: 1.35; }
-  .spots-list { display: flex; flex-direction: column; gap: 16px; }
-  .spot-card { border: 1px solid var(--border); border-radius: 16px; padding: 20px; background: var(--white); }
+  .spots-list { display: flex; flex-direction: column; gap: 18px; }
+  .spot-card {
+    border: 1px solid var(--border); border-radius: 16px; overflow: hidden; padding: 0;
+    background: var(--white); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+  .spot-header {
+    position: relative; min-height: 184px; padding: 20px 20px 18px;
+    display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background-color: #1c1c1e;
+  }
+  .spot-header-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 0.35s ease; }
+  .spot-card:hover .spot-header-bg { transform: scale(1.03); }
+  .spot-header-scrim {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(10,12,16,0.16) 0%, rgba(10,12,16,0.46) 45%, rgba(10,12,16,0.88) 100%);
+  }
+  .spot-header-content { position: relative; z-index: 2; }
   .spot-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; margin-bottom: 6px; flex-wrap: wrap; }
-  .spot-num { color: var(--orange); font-weight: 700; }
-  .spot-area { color: var(--gray-dark); }
-  .spot-divider { color: var(--border); }
-  .spot-price { color: var(--black); }
-  .spot-name { font-size: 18px; font-weight: 700; line-height: 1.35; margin-bottom: 10px; }
-  .spot-features { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; font-size: 14px; color: var(--gray-dark); }
+  .spot-num { color: #ffb347; font-weight: 700; }
+  .spot-area { color: rgba(255,255,255,0.95); }
+  .spot-divider { color: rgba(255,255,255,0.45); }
+  .spot-price { color: rgba(255,255,255,0.92); }
+  .spot-name { font-size: 20px; font-weight: 700; line-height: 1.35; color: #ffffff; text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
+  .spot-body { background: var(--white); padding: 16px 20px 14px; border-bottom: 1px solid #f0f0f3; }
+  .spot-features { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; font-size: 13.5px; color: #2c2c2e; }
   .spot-features li::before { content: "— "; color: var(--orange); font-weight: 700; }
-  .spot-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .spot-actions { background: var(--white); padding: 14px 20px 18px; display: flex; gap: 10px; flex-wrap: wrap; }
   .btn-primary {
     flex: 1 1 220px; background: var(--black); color: var(--white); border-radius: 10px;
     padding: 12px 16px; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between;
@@ -95,7 +133,10 @@
     flex: 0 1 auto; background: var(--white); color: var(--black); border: 1px solid var(--border);
     border-radius: 10px; padding: 12px 16px; font-size: 13px; font-weight: 600; text-align: center;
   }
-  .empty-state { display: none; text-align: center; padding: 48px 20px; color: var(--gray-mid); font-size: 14px; }
+  .empty-state { display: none; text-align: center; padding: 56px 20px; color: var(--gray-dark); font-size: 15px; }
+  .empty-state-title { font-weight: 700; color: var(--black); margin-bottom: 8px; }
+  .empty-state-hint { font-size: 13px; color: var(--gray-mid); margin-bottom: 18px; }
+  .empty-btn { appearance: none; border: none; background: var(--orange); color: var(--white); padding: 9px 16px; border-radius: 980px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .footer { max-width: 760px; margin: 56px auto 0; padding: 24px 20px 0; border-top: 1px solid var(--border); font-size: 12px; color: var(--gray-mid); display: flex; flex-direction: column; gap: 6px; }
 </style>
 </head>
@@ -119,17 +160,26 @@
   </section>
 
   <section class="controls">
-    <div class="search-box">
-      <input type="search" id="searchInput" class="search-input" placeholder="Search by hotel, city, or keyword (e.g. Kyoto, Tokyo, Okinawa, Onsen)" />
-    </div>
+    <form class="search-box" id="searchForm" role="search">
+      <div class="search-input-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search by keyword" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        <button type="button" id="searchClear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+      </div>
+      <button type="submit" id="searchSubmit" class="search-submit">Search</button>
+    </form>
     <div class="filter-tabs" id="catTabs">
-      <button class="filter-btn active" data-cat="all">All</button>
-      <button class="filter-btn" data-cat="hotel">Hotels &amp; Resorts</button>
-      <button class="filter-btn" data-cat="onsen">Onsen &amp; Ryokan</button>
+      <button type="button" class="filter-btn active" data-cat="all">All</button>
+      <button type="button" class="filter-btn" data-cat="hotel">Hotels &amp; Resorts</button>
+      <button type="button" class="filter-btn" data-cat="onsen">Onsen &amp; Ryokan</button>
     </div>
+    <div class="search-status" id="searchStatus" aria-live="polite" hidden></div>
   </section>
 
-  <nav class="index-bar" aria-label="Archive Index">
+  <nav class="index-bar" id="indexBar" aria-label="Archive Index">
     <div class="index-bar-inner">
       <div class="index-label">ARCHIVE INDEX</div>
       <div class="index-list"><a href="#post-20261202" class="index-pill" data-cat="onsen">
@@ -176,18 +226,24 @@
         </div>
         <div class="spots-list">
           
-          <article class="spot-card" data-search="la vista fuji kawaguchiko mt. fuji · kawaguchiko from ~$110 / person 4 free lockable private baths —no booking required! brick, stone, bamboo &amp; tile baths + free midnight ramen 5 tattoo-friendly private onsen stays near mt. fuji &amp; hakone mtfuji hakone private onsen 5">
+          <article class="spot-card" data-search="la vista fuji kawaguchiko mt. fuji · kawaguchiko from ~$110 / person 4 free lockable private baths —no booking required! brick, stone, bamboo &amp; tile baths + free midnight ramen 5 tattoo-friendly private onsen stays near mt. fuji &amp; hakone mtfuji hakone private onsen 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">01</span>
-                <span class="spot-area">Mt. Fuji · Kawaguchiko</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$110 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261202_01.jpg" alt="La Vista Fuji Kawaguchiko" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">01</span>
+                  <span class="spot-area">Mt. Fuji · Kawaguchiko</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$110 / person</span>
+                </div>
+                <h3 class="spot-name">La Vista Fuji Kawaguchiko</h3>
               </div>
-              <h3 class="spot-name">La Vista Fuji Kawaguchiko</h3>
             </div>
-            <ul class="spot-features">
-              <li>4 free lockable private baths —no booking required!</li><li>Brick, stone, bamboo &amp; tile baths + free midnight ramen</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>4 free lockable private baths —no booking required!</li><li>Brick, stone, bamboo &amp; tile baths + free midnight ramen</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=La%20Vista%20Fuji%20Kawaguchiko%20Mt.%20Fuji%20%C2%B7%20Kawaguchiko%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -199,18 +255,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="tokinoyu setsugetsuka (hakone gora onsen) hakone · gora from ~$125 / person 3 free private outdoor baths with zero booking required just 1 min from gora station + private hinoki room tubs 5 tattoo-friendly private onsen stays near mt. fuji &amp; hakone mtfuji hakone private onsen 5">
+          <article class="spot-card" data-search="tokinoyu setsugetsuka (hakone gora onsen) hakone · gora from ~$125 / person 3 free private outdoor baths with zero booking required just 1 min from gora station + private hinoki room tubs 5 tattoo-friendly private onsen stays near mt. fuji &amp; hakone mtfuji hakone private onsen 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">02</span>
-                <span class="spot-area">Hakone · Gora</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$125 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261202_02.jpg" alt="Tokinoyu Setsugetsuka (Hakone Gora Onsen)" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">02</span>
+                  <span class="spot-area">Hakone · Gora</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$125 / person</span>
+                </div>
+                <h3 class="spot-name">Tokinoyu Setsugetsuka (Hakone Gora Onsen)</h3>
               </div>
-              <h3 class="spot-name">Tokinoyu Setsugetsuka (Hakone Gora Onsen)</h3>
             </div>
-            <ul class="spot-features">
-              <li>3 free private outdoor baths with zero booking required</li><li>Just 1 min from Gora Station + private hinoki room tubs</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>3 free private outdoor baths with zero booking required</li><li>Just 1 min from Gora Station + private hinoki room tubs</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Tokinoyu%20Setsugetsuka%20(Hakone%20Gora%20Onsen)%20Hakone%20%C2%B7%20Gora%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -222,18 +284,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="hakone suimeisou riverside ryokan hakone · yumoto from ~$135 / person welcomes tattooed guests in reservable open-air onsen 2-min walk from hakone-yumoto overlooking hayakawa river 5 tattoo-friendly private onsen stays near mt. fuji &amp; hakone mtfuji hakone private onsen 5">
+          <article class="spot-card" data-search="hakone suimeisou riverside ryokan hakone · yumoto from ~$135 / person welcomes tattooed guests in reservable open-air onsen 2-min walk from hakone-yumoto overlooking hayakawa river 5 tattoo-friendly private onsen stays near mt. fuji &amp; hakone mtfuji hakone private onsen 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">03</span>
-                <span class="spot-area">Hakone · Yumoto</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$135 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261202_03.jpg" alt="Hakone Suimeisou Riverside Ryokan" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">03</span>
+                  <span class="spot-area">Hakone · Yumoto</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$135 / person</span>
+                </div>
+                <h3 class="spot-name">Hakone Suimeisou Riverside Ryokan</h3>
               </div>
-              <h3 class="spot-name">Hakone Suimeisou Riverside Ryokan</h3>
             </div>
-            <ul class="spot-features">
-              <li>Welcomes tattooed guests in reservable open-air onsen</li><li>2-min walk from Hakone-Yumoto overlooking Hayakawa River</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Welcomes tattooed guests in reservable open-air onsen</li><li>2-min walk from Hakone-Yumoto overlooking Hayakawa River</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Hakone%20Suimeisou%20Riverside%20Ryokan%20Hakone%20%C2%B7%20Yumoto%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -245,18 +313,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="hakone kowakien ten-yu open-air room baths hakone · kowakudani from ~$165 / person every room has its own private open-air hot spring completely bypasses communal bath tattoo rules in privacy 5 tattoo-friendly private onsen stays near mt. fuji &amp; hakone mtfuji hakone private onsen 5">
+          <article class="spot-card" data-search="hakone kowakien ten-yu open-air room baths hakone · kowakudani from ~$165 / person every room has its own private open-air hot spring completely bypasses communal bath tattoo rules in privacy 5 tattoo-friendly private onsen stays near mt. fuji &amp; hakone mtfuji hakone private onsen 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">04</span>
-                <span class="spot-area">Hakone · Kowakudani</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$165 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261202_04.jpg" alt="Hakone Kowakien Ten-yu Open-Air Room Baths" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">04</span>
+                  <span class="spot-area">Hakone · Kowakudani</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$165 / person</span>
+                </div>
+                <h3 class="spot-name">Hakone Kowakien Ten-yu Open-Air Room Baths</h3>
               </div>
-              <h3 class="spot-name">Hakone Kowakien Ten-yu Open-Air Room Baths</h3>
             </div>
-            <ul class="spot-features">
-              <li>EVERY room has its own private open-air hot spring</li><li>Completely bypasses communal bath tattoo rules in privacy</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>EVERY room has its own private open-air hot spring</li><li>Completely bypasses communal bath tattoo rules in privacy</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Hakone%20Kowakien%20Ten-yu%20Open-Air%20Room%20Baths%20Hakone%20%C2%B7%20Kowakudani%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -268,18 +342,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="fuji-kawaguchiko onsen konanso mt. fuji · kawaguchiko from ~$185 / person tattooed guests welcome in private mt. fuji-view onsen lakeside suites with private hot spring baths &amp; footbath 5 tattoo-friendly private onsen stays near mt. fuji &amp; hakone mtfuji hakone private onsen 5">
+          <article class="spot-card" data-search="fuji-kawaguchiko onsen konanso mt. fuji · kawaguchiko from ~$185 / person tattooed guests welcome in private mt. fuji-view onsen lakeside suites with private hot spring baths &amp; footbath 5 tattoo-friendly private onsen stays near mt. fuji &amp; hakone mtfuji hakone private onsen 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">05</span>
-                <span class="spot-area">Mt. Fuji · Kawaguchiko</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$185 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261202_05.jpg" alt="Fuji-Kawaguchiko Onsen Konanso" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">05</span>
+                  <span class="spot-area">Mt. Fuji · Kawaguchiko</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$185 / person</span>
+                </div>
+                <h3 class="spot-name">Fuji-Kawaguchiko Onsen Konanso</h3>
               </div>
-              <h3 class="spot-name">Fuji-Kawaguchiko Onsen Konanso</h3>
             </div>
-            <ul class="spot-features">
-              <li>Tattooed guests welcome in private Mt. Fuji-view onsen</li><li>Lakeside suites with private hot spring baths &amp; footbath</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Tattooed guests welcome in private Mt. Fuji-view onsen</li><li>Lakeside suites with private hot spring baths &amp; footbath</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Fuji-Kawaguchiko%20Onsen%20Konanso%20Mt.%20Fuji%20%C2%B7%20Kawaguchiko%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -304,18 +384,24 @@
         </div>
         <div class="spots-list">
           
-          <article class="spot-card" data-search="hoshinoya kyoto kyoto · arashiyama from ~$550 / night private boat check-in along the scenic oi river gorge all-river-view pavilions with traditional kyoto craftwork kyoto luxury ryokan stays 5 kyoto luxury ryokan stays 5">
+          <article class="spot-card" data-search="hoshinoya kyoto kyoto · arashiyama from ~$550 / night private boat check-in along the scenic oi river gorge all-river-view pavilions with traditional kyoto craftwork kyoto luxury ryokan stays 5 kyoto luxury ryokan stays 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">01</span>
-                <span class="spot-area">Kyoto · Arashiyama</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$550 / night</span>
+              <img class="spot-header-bg" src="assets/spots/20261122_01.jpg" alt="HOSHINOYA Kyoto" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">01</span>
+                  <span class="spot-area">Kyoto · Arashiyama</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$550 / night</span>
+                </div>
+                <h3 class="spot-name">HOSHINOYA Kyoto</h3>
               </div>
-              <h3 class="spot-name">HOSHINOYA Kyoto</h3>
             </div>
-            <ul class="spot-features">
-              <li>Private boat check-in along the scenic Oi River gorge</li><li>All-river-view pavilions with traditional Kyoto craftwork</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Private boat check-in along the scenic Oi River gorge</li><li>All-river-view pavilions with traditional Kyoto craftwork</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=HOSHINOYA%20Kyoto%20Kyoto%20%C2%B7%20Arashiyama%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -327,18 +413,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="suiran, a luxury collection hotel kyoto · arashiyama from ~$520 / night 17 suites with open-air natural hot spring baths free evening champagne hour by the katsura river kyoto luxury ryokan stays 5 kyoto luxury ryokan stays 5">
+          <article class="spot-card" data-search="suiran, a luxury collection hotel kyoto · arashiyama from ~$520 / night 17 suites with open-air natural hot spring baths free evening champagne hour by the katsura river kyoto luxury ryokan stays 5 kyoto luxury ryokan stays 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">02</span>
-                <span class="spot-area">Kyoto · Arashiyama</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$520 / night</span>
+              <img class="spot-header-bg" src="assets/spots/20261122_02.jpg" alt="Suiran, a Luxury Collection Hotel" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">02</span>
+                  <span class="spot-area">Kyoto · Arashiyama</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$520 / night</span>
+                </div>
+                <h3 class="spot-name">Suiran, a Luxury Collection Hotel</h3>
               </div>
-              <h3 class="spot-name">Suiran, a Luxury Collection Hotel</h3>
             </div>
-            <ul class="spot-features">
-              <li>17 suites with open-air natural hot spring baths</li><li>Free evening champagne hour by the Katsura River</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>17 suites with open-air natural hot spring baths</li><li>Free evening champagne hour by the Katsura River</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Suiran%2C%20a%20Luxury%20Collection%20Hotel%20Kyoto%20%C2%B7%20Arashiyama%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -350,18 +442,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="sowaka kyoto gion kyoto · gion from ~$550 / night 100-year-old sukiya-style ryotei reborn in historic gion serene cypress baths &amp; private moss courtyard gardens kyoto luxury ryokan stays 5 kyoto luxury ryokan stays 5">
+          <article class="spot-card" data-search="sowaka kyoto gion kyoto · gion from ~$550 / night 100-year-old sukiya-style ryotei reborn in historic gion serene cypress baths &amp; private moss courtyard gardens kyoto luxury ryokan stays 5 kyoto luxury ryokan stays 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">03</span>
-                <span class="spot-area">Kyoto · Gion</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$550 / night</span>
+              <img class="spot-header-bg" src="assets/spots/20261122_03.jpg" alt="SOWAKA Kyoto Gion" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">03</span>
+                  <span class="spot-area">Kyoto · Gion</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$550 / night</span>
+                </div>
+                <h3 class="spot-name">SOWAKA Kyoto Gion</h3>
               </div>
-              <h3 class="spot-name">SOWAKA Kyoto Gion</h3>
             </div>
-            <ul class="spot-features">
-              <li>100-year-old sukiya-style ryotei reborn in historic Gion</li><li>Serene cypress baths &amp; private moss courtyard gardens</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>100-year-old sukiya-style ryotei reborn in historic Gion</li><li>Serene cypress baths &amp; private moss courtyard gardens</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=SOWAKA%20Kyoto%20Gion%20Kyoto%20%C2%B7%20Gion%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -373,18 +471,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="hotel the mitsui kyoto kyoto · nijo castle from ~$700 / night subterranean onsen spa with natural thermal spring water built on a 250-year estate facing nijo castle kyoto luxury ryokan stays 5 kyoto luxury ryokan stays 5">
+          <article class="spot-card" data-search="hotel the mitsui kyoto kyoto · nijo castle from ~$700 / night subterranean onsen spa with natural thermal spring water built on a 250-year estate facing nijo castle kyoto luxury ryokan stays 5 kyoto luxury ryokan stays 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">04</span>
-                <span class="spot-area">Kyoto · Nijo Castle</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$700 / night</span>
+              <img class="spot-header-bg" src="assets/spots/20261122_04.jpg" alt="HOTEL THE MITSUI KYOTO" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">04</span>
+                  <span class="spot-area">Kyoto · Nijo Castle</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$700 / night</span>
+                </div>
+                <h3 class="spot-name">HOTEL THE MITSUI KYOTO</h3>
               </div>
-              <h3 class="spot-name">HOTEL THE MITSUI KYOTO</h3>
             </div>
-            <ul class="spot-features">
-              <li>Subterranean onsen spa with natural thermal spring water</li><li>Built on a 250-year estate facing Nijo Castle</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Subterranean onsen spa with natural thermal spring water</li><li>Built on a 250-year estate facing Nijo Castle</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=HOTEL%20THE%20MITSUI%20KYOTO%20Kyoto%20%C2%B7%20Nijo%20Castle%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -396,18 +500,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="fufu kyoto kyoto · nanzenji from ~$450 / night private hinoki cypress onsen in every single suite steps from nanzen-ji temple &amp; the lake biwa canal kyoto luxury ryokan stays 5 kyoto luxury ryokan stays 5">
+          <article class="spot-card" data-search="fufu kyoto kyoto · nanzenji from ~$450 / night private hinoki cypress onsen in every single suite steps from nanzen-ji temple &amp; the lake biwa canal kyoto luxury ryokan stays 5 kyoto luxury ryokan stays 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">05</span>
-                <span class="spot-area">Kyoto · Nanzenji</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$450 / night</span>
+              <img class="spot-header-bg" src="assets/spots/20261122_05.jpg" alt="FUFU Kyoto" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">05</span>
+                  <span class="spot-area">Kyoto · Nanzenji</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$450 / night</span>
+                </div>
+                <h3 class="spot-name">FUFU Kyoto</h3>
               </div>
-              <h3 class="spot-name">FUFU Kyoto</h3>
             </div>
-            <ul class="spot-features">
-              <li>Private hinoki cypress onsen in every single suite</li><li>Steps from Nanzen-ji Temple &amp; the Lake Biwa Canal</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Private hinoki cypress onsen in every single suite</li><li>Steps from Nanzen-ji Temple &amp; the Lake Biwa Canal</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=FUFU%20Kyoto%20Kyoto%20%C2%B7%20Nanzenji%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -432,18 +542,24 @@
         </div>
         <div class="spots-list">
           
-          <article class="spot-card" data-search="andaz tokyo toranomon hills tokyo · toranomon from ~$480 / night floors 47–52 with panoramic tokyo tower &amp; bay views iconic 52f rooftop bar &amp; ao spa pool above the city tokyo skyline luxury hotels 5 tokyo skyline luxury hotels 5">
+          <article class="spot-card" data-search="andaz tokyo toranomon hills tokyo · toranomon from ~$480 / night floors 47–52 with panoramic tokyo tower &amp; bay views iconic 52f rooftop bar &amp; ao spa pool above the city tokyo skyline luxury hotels 5 tokyo skyline luxury hotels 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">01</span>
-                <span class="spot-area">Tokyo · Toranomon</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$480 / night</span>
+              <img class="spot-header-bg" src="assets/spots/20261121_01.jpg" alt="Andaz Tokyo Toranomon Hills" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">01</span>
+                  <span class="spot-area">Tokyo · Toranomon</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$480 / night</span>
+                </div>
+                <h3 class="spot-name">Andaz Tokyo Toranomon Hills</h3>
               </div>
-              <h3 class="spot-name">Andaz Tokyo Toranomon Hills</h3>
             </div>
-            <ul class="spot-features">
-              <li>Floors 47–52 with panoramic Tokyo Tower &amp; Bay views</li><li>Iconic 52F Rooftop Bar &amp; AO Spa pool above the city</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Floors 47–52 with panoramic Tokyo Tower &amp; Bay views</li><li>Iconic 52F Rooftop Bar &amp; AO Spa pool above the city</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Andaz%20Tokyo%20Toranomon%20Hills%20Tokyo%20%C2%B7%20Toranomon%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -455,18 +571,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="conrad tokyo tokyo · shiodome from ~$350 / night 28f–37f suites overlooking hamarikyu gardens &amp; bay floor-to-ceiling windows &amp; serene 29f mizuki spa pool tokyo skyline luxury hotels 5 tokyo skyline luxury hotels 5">
+          <article class="spot-card" data-search="conrad tokyo tokyo · shiodome from ~$350 / night 28f–37f suites overlooking hamarikyu gardens &amp; bay floor-to-ceiling windows &amp; serene 29f mizuki spa pool tokyo skyline luxury hotels 5 tokyo skyline luxury hotels 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">02</span>
-                <span class="spot-area">Tokyo · Shiodome</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$350 / night</span>
+              <img class="spot-header-bg" src="assets/spots/20261121_02.jpg" alt="Conrad Tokyo" loading="lazy" decoding="async" style="object-position: center 55%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">02</span>
+                  <span class="spot-area">Tokyo · Shiodome</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$350 / night</span>
+                </div>
+                <h3 class="spot-name">Conrad Tokyo</h3>
               </div>
-              <h3 class="spot-name">Conrad Tokyo</h3>
             </div>
-            <ul class="spot-features">
-              <li>28F–37F suites overlooking Hamarikyu Gardens &amp; Bay</li><li>Floor-to-ceiling windows &amp; serene 29F Mizuki Spa pool</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>28F–37F suites overlooking Hamarikyu Gardens &amp; Bay</li><li>Floor-to-ceiling windows &amp; serene 29F Mizuki Spa pool</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Conrad%20Tokyo%20Tokyo%20%C2%B7%20Shiodome%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -478,18 +600,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="the tokyo edition, toranomon tokyo · toranomon from ~$550 / night kengo kuma sky lobby filled with lush greenery terrace suites &amp; bar facing an unobstructed tokyo tower tokyo skyline luxury hotels 5 tokyo skyline luxury hotels 5">
+          <article class="spot-card" data-search="the tokyo edition, toranomon tokyo · toranomon from ~$550 / night kengo kuma sky lobby filled with lush greenery terrace suites &amp; bar facing an unobstructed tokyo tower tokyo skyline luxury hotels 5 tokyo skyline luxury hotels 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">03</span>
-                <span class="spot-area">Tokyo · Toranomon</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$550 / night</span>
+              <img class="spot-header-bg" src="assets/spots/20261121_03.jpg" alt="The Tokyo EDITION, Toranomon" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">03</span>
+                  <span class="spot-area">Tokyo · Toranomon</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$550 / night</span>
+                </div>
+                <h3 class="spot-name">The Tokyo EDITION, Toranomon</h3>
               </div>
-              <h3 class="spot-name">The Tokyo EDITION, Toranomon</h3>
             </div>
-            <ul class="spot-features">
-              <li>Kengo Kuma sky lobby filled with lush greenery</li><li>Terrace suites &amp; bar facing an unobstructed Tokyo Tower</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Kengo Kuma sky lobby filled with lush greenery</li><li>Terrace suites &amp; bar facing an unobstructed Tokyo Tower</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=The%20Tokyo%20EDITION%2C%20Toranomon%20Tokyo%20%C2%B7%20Toranomon%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -501,18 +629,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="bellustar tokyo tokyo · shinjuku from ~$550 / night 39f–47f penthouse sanctuary above bustling shinjuku 7m-wide windows framing mt. fuji &amp; west tokyo views tokyo skyline luxury hotels 5 tokyo skyline luxury hotels 5">
+          <article class="spot-card" data-search="bellustar tokyo tokyo · shinjuku from ~$550 / night 39f–47f penthouse sanctuary above bustling shinjuku 7m-wide windows framing mt. fuji &amp; west tokyo views tokyo skyline luxury hotels 5 tokyo skyline luxury hotels 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">04</span>
-                <span class="spot-area">Tokyo · Shinjuku</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$550 / night</span>
+              <img class="spot-header-bg" src="assets/spots/20261121_04.jpg" alt="BELLUSTAR TOKYO" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">04</span>
+                  <span class="spot-area">Tokyo · Shinjuku</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$550 / night</span>
+                </div>
+                <h3 class="spot-name">BELLUSTAR TOKYO</h3>
               </div>
-              <h3 class="spot-name">BELLUSTAR TOKYO</h3>
             </div>
-            <ul class="spot-features">
-              <li>39F–47F penthouse sanctuary above bustling Shinjuku</li><li>7m-wide windows framing Mt. Fuji &amp; West Tokyo views</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>39F–47F penthouse sanctuary above bustling Shinjuku</li><li>7m-wide windows framing Mt. Fuji &amp; West Tokyo views</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=BELLUSTAR%20TOKYO%20Tokyo%20%C2%B7%20Shinjuku%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -524,18 +658,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="shangri-la tokyo tokyo · marunouchi from ~$520 / night 27f–37f beside tokyo station with imperial palace views 29f horizon club lounge &amp; heated pool in the clouds tokyo skyline luxury hotels 5 tokyo skyline luxury hotels 5">
+          <article class="spot-card" data-search="shangri-la tokyo tokyo · marunouchi from ~$520 / night 27f–37f beside tokyo station with imperial palace views 29f horizon club lounge &amp; heated pool in the clouds tokyo skyline luxury hotels 5 tokyo skyline luxury hotels 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">05</span>
-                <span class="spot-area">Tokyo · Marunouchi</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$520 / night</span>
+              <img class="spot-header-bg" src="assets/spots/20261121_05.jpg" alt="Shangri-La Tokyo" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">05</span>
+                  <span class="spot-area">Tokyo · Marunouchi</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$520 / night</span>
+                </div>
+                <h3 class="spot-name">Shangri-La Tokyo</h3>
               </div>
-              <h3 class="spot-name">Shangri-La Tokyo</h3>
             </div>
-            <ul class="spot-features">
-              <li>27F–37F beside Tokyo Station with Imperial Palace views</li><li>29F Horizon Club lounge &amp; heated pool in the clouds</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>27F–37F beside Tokyo Station with Imperial Palace views</li><li>29F Horizon Club lounge &amp; heated pool in the clouds</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Shangri-La%20Tokyo%20Tokyo%20%C2%B7%20Marunouchi%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -560,18 +700,24 @@
         </div>
         <div class="spots-list">
           
-          <article class="spot-card" data-search="kamome slow hotel hyogo · awaji island from ~$96 / person all ocean-view rooms with a scenic seaside pool picnic basket breakfast right by the seto inland sea 5 ocean-view resorts on awaji island (1 hour from osaka &amp; kobe) awaji island ocean resorts 5">
+          <article class="spot-card" data-search="kamome slow hotel hyogo · awaji island from ~$96 / person all ocean-view rooms with a scenic seaside pool picnic basket breakfast right by the seto inland sea 5 ocean-view resorts on awaji island (1 hour from osaka &amp; kobe) awaji island ocean resorts 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">01</span>
-                <span class="spot-area">Hyogo · Awaji Island</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$96 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261120_01.jpg" alt="KAMOME SLOW HOTEL" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">01</span>
+                  <span class="spot-area">Hyogo · Awaji Island</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$96 / person</span>
+                </div>
+                <h3 class="spot-name">KAMOME SLOW HOTEL</h3>
               </div>
-              <h3 class="spot-name">KAMOME SLOW HOTEL</h3>
             </div>
-            <ul class="spot-features">
-              <li>All ocean-view rooms with a scenic seaside pool</li><li>Picnic basket breakfast right by the Seto Inland Sea</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>All ocean-view rooms with a scenic seaside pool</li><li>Picnic basket breakfast right by the Seto Inland Sea</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=KAMOME%20SLOW%20HOTEL%20Hyogo%20%C2%B7%20Awaji%20Island%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -583,18 +729,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="zenbo seinei hyogo · awaji island from ~$303 / person 100m cedar sky deck for zen meditation &amp; yoga designed by pritzker prize architect shigeru ban 5 ocean-view resorts on awaji island (1 hour from osaka &amp; kobe) awaji island ocean resorts 5">
+          <article class="spot-card" data-search="zenbo seinei hyogo · awaji island from ~$303 / person 100m cedar sky deck for zen meditation &amp; yoga designed by pritzker prize architect shigeru ban 5 ocean-view resorts on awaji island (1 hour from osaka &amp; kobe) awaji island ocean resorts 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">02</span>
-                <span class="spot-area">Hyogo · Awaji Island</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$303 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261120_02.jpg" alt="ZENBO SEINEI" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">02</span>
+                  <span class="spot-area">Hyogo · Awaji Island</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$303 / person</span>
+                </div>
+                <h3 class="spot-name">ZENBO SEINEI</h3>
               </div>
-              <h3 class="spot-name">ZENBO SEINEI</h3>
             </div>
-            <ul class="spot-features">
-              <li>100m cedar sky deck for Zen meditation &amp; yoga</li><li>Designed by Pritzker Prize architect Shigeru Ban</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>100m cedar sky deck for Zen meditation &amp; yoga</li><li>Designed by Pritzker Prize architect Shigeru Ban</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=ZENBO%20SEINEI%20Hyogo%20%C2%B7%20Awaji%20Island%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -606,18 +758,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="yumekairou besso amahara hyogo · awaji island from ~$221 / person every villa features a private oceanfront onsen access to iconic terraced baths &amp; seasonal kaiseki 5 ocean-view resorts on awaji island (1 hour from osaka &amp; kobe) awaji island ocean resorts 5">
+          <article class="spot-card" data-search="yumekairou besso amahara hyogo · awaji island from ~$221 / person every villa features a private oceanfront onsen access to iconic terraced baths &amp; seasonal kaiseki 5 ocean-view resorts on awaji island (1 hour from osaka &amp; kobe) awaji island ocean resorts 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">03</span>
-                <span class="spot-area">Hyogo · Awaji Island</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$221 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261120_03.jpg" alt="Yumekairou Besso Amahara" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">03</span>
+                  <span class="spot-area">Hyogo · Awaji Island</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$221 / person</span>
+                </div>
+                <h3 class="spot-name">Yumekairou Besso Amahara</h3>
               </div>
-              <h3 class="spot-name">Yumekairou Besso Amahara</h3>
             </div>
-            <ul class="spot-features">
-              <li>Every villa features a private oceanfront onsen</li><li>Access to iconic terraced baths &amp; seasonal kaiseki</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Every villa features a private oceanfront onsen</li><li>Access to iconic terraced baths &amp; seasonal kaiseki</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Yumekairou%20Besso%20Amahara%20Hyogo%20%C2%B7%20Awaji%20Island%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -629,18 +787,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="grand nikko awaji hyogo · awaji island from ~$85 / person inside tadao ando&#39;s iconic awaji yumebutai complex 30 mins from kobe &amp; every room has a private balcony 5 ocean-view resorts on awaji island (1 hour from osaka &amp; kobe) awaji island ocean resorts 5">
+          <article class="spot-card" data-search="grand nikko awaji hyogo · awaji island from ~$85 / person inside tadao ando&#39;s iconic awaji yumebutai complex 30 mins from kobe &amp; every room has a private balcony 5 ocean-view resorts on awaji island (1 hour from osaka &amp; kobe) awaji island ocean resorts 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">04</span>
-                <span class="spot-area">Hyogo · Awaji Island</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$85 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261120_04.jpg" alt="Grand Nikko Awaji" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">04</span>
+                  <span class="spot-area">Hyogo · Awaji Island</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$85 / person</span>
+                </div>
+                <h3 class="spot-name">Grand Nikko Awaji</h3>
               </div>
-              <h3 class="spot-name">Grand Nikko Awaji</h3>
             </div>
-            <ul class="spot-features">
-              <li>Inside Tadao Ando&#39;s iconic Awaji Yumebutai complex</li><li>30 mins from Kobe &amp; every room has a private balcony</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Inside Tadao Ando&#39;s iconic Awaji Yumebutai complex</li><li>30 mins from Kobe &amp; every room has a private balcony</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Grand%20Nikko%20Awaji%20Hyogo%20%C2%B7%20Awaji%20Island%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -652,18 +816,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="hotel anaga hyogo · minami-awaji from ~$104 / person hilltop mediterranean-style retreat over naruto strait farm-to-table french dining &amp; oceanfront outdoor pool 5 ocean-view resorts on awaji island (1 hour from osaka &amp; kobe) awaji island ocean resorts 5">
+          <article class="spot-card" data-search="hotel anaga hyogo · minami-awaji from ~$104 / person hilltop mediterranean-style retreat over naruto strait farm-to-table french dining &amp; oceanfront outdoor pool 5 ocean-view resorts on awaji island (1 hour from osaka &amp; kobe) awaji island ocean resorts 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">05</span>
-                <span class="spot-area">Hyogo · Minami-Awaji</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$104 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261120_05.jpg" alt="Hotel Anaga" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">05</span>
+                  <span class="spot-area">Hyogo · Minami-Awaji</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$104 / person</span>
+                </div>
+                <h3 class="spot-name">Hotel Anaga</h3>
               </div>
-              <h3 class="spot-name">Hotel Anaga</h3>
             </div>
-            <ul class="spot-features">
-              <li>Hilltop Mediterranean-style retreat over Naruto Strait</li><li>Farm-to-table French dining &amp; oceanfront outdoor pool</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Hilltop Mediterranean-style retreat over Naruto Strait</li><li>Farm-to-table French dining &amp; oceanfront outdoor pool</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Hotel%20Anaga%20Hyogo%20%C2%B7%20Minami-Awaji%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -688,18 +858,24 @@
         </div>
         <div class="spots-list">
           
-          <article class="spot-card" data-search="hamachidori no yu kaishu wakayama · shirahama from ~$151 / person oceanfront cape ryokan with private natural onsen villas free private baths &amp; famous late-night ramen included 5 private open-air onsen ryokans near kyoto &amp; osaka kansai private onsen ryokans 5">
+          <article class="spot-card" data-search="hamachidori no yu kaishu wakayama · shirahama from ~$151 / person oceanfront cape ryokan with private natural onsen villas free private baths &amp; famous late-night ramen included 5 private open-air onsen ryokans near kyoto &amp; osaka kansai private onsen ryokans 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">01</span>
-                <span class="spot-area">Wakayama · Shirahama</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$151 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261119_01.jpg" alt="Hamachidori no Yu Kaishu" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">01</span>
+                  <span class="spot-area">Wakayama · Shirahama</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$151 / person</span>
+                </div>
+                <h3 class="spot-name">Hamachidori no Yu Kaishu</h3>
               </div>
-              <h3 class="spot-name">Hamachidori no Yu Kaishu</h3>
             </div>
-            <ul class="spot-features">
-              <li>Oceanfront cape ryokan with private natural onsen villas</li><li>Free private baths &amp; famous late-night ramen included</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Oceanfront cape ryokan with private natural onsen villas</li><li>Free private baths &amp; famous late-night ramen included</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Hamachidori%20no%20Yu%20Kaishu%20Wakayama%20%C2%B7%20Shirahama%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -711,18 +887,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="kyo yunohana resort suisen kyoto · kameoka from ~$240 / person all 13 suites feature a private open-air onsen bath award-winning kyoto kaiseki &amp; serene 21-hour stay 5 private open-air onsen ryokans near kyoto &amp; osaka kansai private onsen ryokans 5">
+          <article class="spot-card" data-search="kyo yunohana resort suisen kyoto · kameoka from ~$240 / person all 13 suites feature a private open-air onsen bath award-winning kyoto kaiseki &amp; serene 21-hour stay 5 private open-air onsen ryokans near kyoto &amp; osaka kansai private onsen ryokans 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">02</span>
-                <span class="spot-area">Kyoto · Kameoka</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$240 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261119_02.jpg" alt="Kyo YUNOHANA RESORT Suisen" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">02</span>
+                  <span class="spot-area">Kyoto · Kameoka</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$240 / person</span>
+                </div>
+                <h3 class="spot-name">Kyo YUNOHANA RESORT Suisen</h3>
               </div>
-              <h3 class="spot-name">Kyo YUNOHANA RESORT Suisen</h3>
             </div>
-            <ul class="spot-features">
-              <li>All 13 suites feature a private open-air onsen bath</li><li>Award-winning Kyoto kaiseki &amp; serene 21-hour stay</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>All 13 suites feature a private open-air onsen bath</li><li>Award-winning Kyoto kaiseki &amp; serene 21-hour stay</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Kyo%20YUNOHANA%20RESORT%20Suisen%20Kyoto%20%C2%B7%20Kameoka%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -734,18 +916,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="ogoto onsen biwako hanakaido shiga · ogoto onsen from ~$126 / person 20 mins from kyoto station with lake biwa onsen suites famous omi wagyu kaiseki dinner &amp; skin-smoothing bath 5 private open-air onsen ryokans near kyoto &amp; osaka kansai private onsen ryokans 5">
+          <article class="spot-card" data-search="ogoto onsen biwako hanakaido shiga · ogoto onsen from ~$126 / person 20 mins from kyoto station with lake biwa onsen suites famous omi wagyu kaiseki dinner &amp; skin-smoothing bath 5 private open-air onsen ryokans near kyoto &amp; osaka kansai private onsen ryokans 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">03</span>
-                <span class="spot-area">Shiga · Ogoto Onsen</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$126 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261119_03.jpg" alt="Ogoto Onsen Biwako Hanakaido" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">03</span>
+                  <span class="spot-area">Shiga · Ogoto Onsen</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$126 / person</span>
+                </div>
+                <h3 class="spot-name">Ogoto Onsen Biwako Hanakaido</h3>
               </div>
-              <h3 class="spot-name">Ogoto Onsen Biwako Hanakaido</h3>
             </div>
-            <ul class="spot-features">
-              <li>20 mins from Kyoto Station with Lake Biwa onsen suites</li><li>Famous Omi wagyu kaiseki dinner &amp; skin-smoothing bath</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>20 mins from Kyoto Station with Lake Biwa onsen suites</li><li>Famous Omi wagyu kaiseki dinner &amp; skin-smoothing bath</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Ogoto%20Onsen%20Biwako%20Hanakaido%20Shiga%20%C2%B7%20Ogoto%20Onsen%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -757,18 +945,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="arima onsen ginsuiso choraku hyogo · arima onsen from ~$222 / person rare access to both gold &amp; silver hot springs on-site private villa shiki offers in-room kaiseki &amp; foot bath 5 private open-air onsen ryokans near kyoto &amp; osaka kansai private onsen ryokans 5">
+          <article class="spot-card" data-search="arima onsen ginsuiso choraku hyogo · arima onsen from ~$222 / person rare access to both gold &amp; silver hot springs on-site private villa shiki offers in-room kaiseki &amp; foot bath 5 private open-air onsen ryokans near kyoto &amp; osaka kansai private onsen ryokans 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">04</span>
-                <span class="spot-area">Hyogo · Arima Onsen</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$222 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261119_04.jpg" alt="Arima Onsen Ginsuiso Choraku" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">04</span>
+                  <span class="spot-area">Hyogo · Arima Onsen</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$222 / person</span>
+                </div>
+                <h3 class="spot-name">Arima Onsen Ginsuiso Choraku</h3>
               </div>
-              <h3 class="spot-name">Arima Onsen Ginsuiso Choraku</h3>
             </div>
-            <ul class="spot-features">
-              <li>Rare access to both Gold &amp; Silver hot springs on-site</li><li>Private villa Shiki offers in-room kaiseki &amp; foot bath</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Rare access to both Gold &amp; Silver hot springs on-site</li><li>Private villa Shiki offers in-room kaiseki &amp; foot bath</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Arima%20Onsen%20Ginsuiso%20Choraku%20Hyogo%20%C2%B7%20Arima%20Onsen%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -780,18 +974,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="kashoen bettei fuka (kyoto seaside) kyoto · yuhigaura from ~$215 / person all 18 rooms face the sea of japan with private onsen adults-only boutique ryokan famous for sunset &amp; crab 5 private open-air onsen ryokans near kyoto &amp; osaka kansai private onsen ryokans 5">
+          <article class="spot-card" data-search="kashoen bettei fuka (kyoto seaside) kyoto · yuhigaura from ~$215 / person all 18 rooms face the sea of japan with private onsen adults-only boutique ryokan famous for sunset &amp; crab 5 private open-air onsen ryokans near kyoto &amp; osaka kansai private onsen ryokans 5 onsen &amp; ryokan">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">05</span>
-                <span class="spot-area">Kyoto · Yuhigaura</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$215 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261119_05.jpg" alt="Kashoen Bettei Fuka (Kyoto Seaside)" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">05</span>
+                  <span class="spot-area">Kyoto · Yuhigaura</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$215 / person</span>
+                </div>
+                <h3 class="spot-name">Kashoen Bettei Fuka (Kyoto Seaside)</h3>
               </div>
-              <h3 class="spot-name">Kashoen Bettei Fuka (Kyoto Seaside)</h3>
             </div>
-            <ul class="spot-features">
-              <li>All 18 rooms face the Sea of Japan with private onsen</li><li>Adults-only boutique ryokan famous for sunset &amp; crab</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>All 18 rooms face the Sea of Japan with private onsen</li><li>Adults-only boutique ryokan famous for sunset &amp; crab</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Kashoen%20Bettei%20Fuka%20(Kyoto%20Seaside)%20Kyoto%20%C2%B7%20Yuhigaura%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -816,18 +1016,24 @@
         </div>
         <div class="spots-list">
           
-          <article class="spot-card" data-search="conrad osaka osaka · nakanoshima from ~$215 / person 200m above osaka with floor-to-ceiling city views iconic 40f sky lobby &amp; 50sqm+ modern luxury rooms 5 luxury skyline hotels in osaka &amp; kobe for unforgettable night views osaka kobe night view hotels 5">
+          <article class="spot-card" data-search="conrad osaka osaka · nakanoshima from ~$215 / person 200m above osaka with floor-to-ceiling city views iconic 40f sky lobby &amp; 50sqm+ modern luxury rooms 5 luxury skyline hotels in osaka &amp; kobe for unforgettable night views osaka kobe night view hotels 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">01</span>
-                <span class="spot-area">Osaka · Nakanoshima</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$215 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261118_01.jpg" alt="Conrad Osaka" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">01</span>
+                  <span class="spot-area">Osaka · Nakanoshima</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$215 / person</span>
+                </div>
+                <h3 class="spot-name">Conrad Osaka</h3>
               </div>
-              <h3 class="spot-name">Conrad Osaka</h3>
             </div>
-            <ul class="spot-features">
-              <li>200m above Osaka with floor-to-ceiling city views</li><li>Iconic 40F sky lobby &amp; 50sqm+ modern luxury rooms</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>200m above Osaka with floor-to-ceiling city views</li><li>Iconic 40F sky lobby &amp; 50sqm+ modern luxury rooms</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Conrad%20Osaka%20Osaka%20%C2%B7%20Nakanoshima%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -839,18 +1045,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="osaka marriott miyako hotel osaka · tennoji from ~$88 / person floors 38–55 in abeno harukas with panoramic views direct tennoji station link &amp; sky-high soaking tubs 5 luxury skyline hotels in osaka &amp; kobe for unforgettable night views osaka kobe night view hotels 5">
+          <article class="spot-card" data-search="osaka marriott miyako hotel osaka · tennoji from ~$88 / person floors 38–55 in abeno harukas with panoramic views direct tennoji station link &amp; sky-high soaking tubs 5 luxury skyline hotels in osaka &amp; kobe for unforgettable night views osaka kobe night view hotels 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">02</span>
-                <span class="spot-area">Osaka · Tennoji</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$88 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261118_02.jpg" alt="Osaka Marriott Miyako Hotel" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">02</span>
+                  <span class="spot-area">Osaka · Tennoji</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$88 / person</span>
+                </div>
+                <h3 class="spot-name">Osaka Marriott Miyako Hotel</h3>
               </div>
-              <h3 class="spot-name">Osaka Marriott Miyako Hotel</h3>
             </div>
-            <ul class="spot-features">
-              <li>Floors 38–55 in Abeno Harukas with panoramic views</li><li>Direct Tennoji Station link &amp; sky-high soaking tubs</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Floors 38–55 in Abeno Harukas with panoramic views</li><li>Direct Tennoji Station link &amp; sky-high soaking tubs</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Osaka%20Marriott%20Miyako%20Hotel%20Osaka%20%C2%B7%20Tennoji%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -862,18 +1074,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="w osaka osaka · shinsaibashi from ~$196 / person tadao ando design with midosuji illumination views vibrant neon-lit interiors in central shinsaibashi 5 luxury skyline hotels in osaka &amp; kobe for unforgettable night views osaka kobe night view hotels 5">
+          <article class="spot-card" data-search="w osaka osaka · shinsaibashi from ~$196 / person tadao ando design with midosuji illumination views vibrant neon-lit interiors in central shinsaibashi 5 luxury skyline hotels in osaka &amp; kobe for unforgettable night views osaka kobe night view hotels 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">03</span>
-                <span class="spot-area">Osaka · Shinsaibashi</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$196 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261118_03.jpg" alt="W Osaka" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">03</span>
+                  <span class="spot-area">Osaka · Shinsaibashi</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$196 / person</span>
+                </div>
+                <h3 class="spot-name">W Osaka</h3>
               </div>
-              <h3 class="spot-name">W Osaka</h3>
             </div>
-            <ul class="spot-features">
-              <li>Tadao Ando design with Midosuji illumination views</li><li>Vibrant neon-lit interiors in central Shinsaibashi</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Tadao Ando design with Midosuji illumination views</li><li>Vibrant neon-lit interiors in central Shinsaibashi</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=W%20Osaka%20Osaka%20%C2%B7%20Shinsaibashi%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -885,18 +1103,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="hotel la suite kobe harborland hyogo · kobe harborland from ~$95 / person every room 70sqm+ with private ocean-view terrace large jacuzzi overlooking kobe port tower at night 5 luxury skyline hotels in osaka &amp; kobe for unforgettable night views osaka kobe night view hotels 5">
+          <article class="spot-card" data-search="hotel la suite kobe harborland hyogo · kobe harborland from ~$95 / person every room 70sqm+ with private ocean-view terrace large jacuzzi overlooking kobe port tower at night 5 luxury skyline hotels in osaka &amp; kobe for unforgettable night views osaka kobe night view hotels 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">04</span>
-                <span class="spot-area">Hyogo · Kobe Harborland</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$95 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261118_04.jpg" alt="Hotel La Suite Kobe Harborland" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">04</span>
+                  <span class="spot-area">Hyogo · Kobe Harborland</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$95 / person</span>
+                </div>
+                <h3 class="spot-name">Hotel La Suite Kobe Harborland</h3>
               </div>
-              <h3 class="spot-name">Hotel La Suite Kobe Harborland</h3>
             </div>
-            <ul class="spot-features">
-              <li>Every room 70sqm+ with private ocean-view terrace</li><li>Large jacuzzi overlooking Kobe Port Tower at night</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Every room 70sqm+ with private ocean-view terrace</li><li>Large jacuzzi overlooking Kobe Port Tower at night</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Hotel%20La%20Suite%20Kobe%20Harborland%20Hyogo%20%C2%B7%20Kobe%20Harborland%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -908,18 +1132,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="hotel okura kobe hyogo · kobe port from ~$44 / person 35-floor landmark right on kobe harborland waterfront classic japanese luxury at surprisingly affordable rates 5 luxury skyline hotels in osaka &amp; kobe for unforgettable night views osaka kobe night view hotels 5">
+          <article class="spot-card" data-search="hotel okura kobe hyogo · kobe port from ~$44 / person 35-floor landmark right on kobe harborland waterfront classic japanese luxury at surprisingly affordable rates 5 luxury skyline hotels in osaka &amp; kobe for unforgettable night views osaka kobe night view hotels 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">05</span>
-                <span class="spot-area">Hyogo · Kobe Port</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$44 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261118_05.jpg" alt="Hotel Okura Kobe" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">05</span>
+                  <span class="spot-area">Hyogo · Kobe Port</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$44 / person</span>
+                </div>
+                <h3 class="spot-name">Hotel Okura Kobe</h3>
               </div>
-              <h3 class="spot-name">Hotel Okura Kobe</h3>
             </div>
-            <ul class="spot-features">
-              <li>35-floor landmark right on Kobe Harborland waterfront</li><li>Classic Japanese luxury at surprisingly affordable rates</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>35-floor landmark right on Kobe Harborland waterfront</li><li>Classic Japanese luxury at surprisingly affordable rates</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Hotel%20Okura%20Kobe%20Hyogo%20%C2%B7%20Kobe%20Port%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -944,18 +1174,24 @@
         </div>
         <div class="spots-list">
           
-          <article class="spot-card" data-search="okinawa prince hotel ocean view ginowan okinawa · ginowan from ~$77 / person year-round heated infinity pool free for hotel guests large public bath, sauna, bedrock bath &amp; indoor pool 5 heated infinity pool &amp; onsen resorts in okinawa worth booking okinawa infinity pool resorts 5">
+          <article class="spot-card" data-search="okinawa prince hotel ocean view ginowan okinawa · ginowan from ~$77 / person year-round heated infinity pool free for hotel guests large public bath, sauna, bedrock bath &amp; indoor pool 5 heated infinity pool &amp; onsen resorts in okinawa worth booking okinawa infinity pool resorts 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">01</span>
-                <span class="spot-area">Okinawa · Ginowan</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$77 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261117_01.jpg" alt="Okinawa Prince Hotel Ocean View Ginowan" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">01</span>
+                  <span class="spot-area">Okinawa · Ginowan</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$77 / person</span>
+                </div>
+                <h3 class="spot-name">Okinawa Prince Hotel Ocean View Ginowan</h3>
               </div>
-              <h3 class="spot-name">Okinawa Prince Hotel Ocean View Ginowan</h3>
             </div>
-            <ul class="spot-features">
-              <li>Year-round heated infinity pool free for hotel guests</li><li>Large public bath, sauna, bedrock bath &amp; indoor pool</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Year-round heated infinity pool free for hotel guests</li><li>Large public bath, sauna, bedrock bath &amp; indoor pool</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Okinawa%20Prince%20Hotel%20Ocean%20View%20Ginowan%20Okinawa%20%C2%B7%20Ginowan%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -967,18 +1203,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="lequ okinawa chatan spa &amp; resort okinawa · chatan from ~$63 / person rooftop infinity pool stays heated through winter! natural chatan hot spring bath &amp; sauna on-site 5 heated infinity pool &amp; onsen resorts in okinawa worth booking okinawa infinity pool resorts 5">
+          <article class="spot-card" data-search="lequ okinawa chatan spa &amp; resort okinawa · chatan from ~$63 / person rooftop infinity pool stays heated through winter! natural chatan hot spring bath &amp; sauna on-site 5 heated infinity pool &amp; onsen resorts in okinawa worth booking okinawa infinity pool resorts 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">02</span>
-                <span class="spot-area">Okinawa · Chatan</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$63 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261117_02.jpg" alt="Lequ Okinawa Chatan Spa &amp; Resort" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">02</span>
+                  <span class="spot-area">Okinawa · Chatan</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$63 / person</span>
+                </div>
+                <h3 class="spot-name">Lequ Okinawa Chatan Spa &amp; Resort</h3>
               </div>
-              <h3 class="spot-name">Lequ Okinawa Chatan Spa &amp; Resort</h3>
             </div>
-            <ul class="spot-features">
-              <li>Rooftop infinity pool stays heated through winter!</li><li>Natural Chatan hot spring bath &amp; sauna on-site</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Rooftop infinity pool stays heated through winter!</li><li>Natural Chatan hot spring bath &amp; sauna on-site</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Lequ%20Okinawa%20Chatan%20Spa%20%26%20Resort%20Okinawa%20%C2%B7%20Chatan%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -990,18 +1232,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="glamday style okinawa yomitan okinawa · yomitan from ~$85 / person 24/7 heated infinity pool open all year round! warm jacuzzi &amp; free-flow lounge for an adult retreat 5 heated infinity pool &amp; onsen resorts in okinawa worth booking okinawa infinity pool resorts 5">
+          <article class="spot-card" data-search="glamday style okinawa yomitan okinawa · yomitan from ~$85 / person 24/7 heated infinity pool open all year round! warm jacuzzi &amp; free-flow lounge for an adult retreat 5 heated infinity pool &amp; onsen resorts in okinawa worth booking okinawa infinity pool resorts 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">03</span>
-                <span class="spot-area">Okinawa · Yomitan</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$85 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261117_03.jpg" alt="GLAMDAY STYLE OKINAWA YOMITAN" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">03</span>
+                  <span class="spot-area">Okinawa · Yomitan</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$85 / person</span>
+                </div>
+                <h3 class="spot-name">GLAMDAY STYLE OKINAWA YOMITAN</h3>
               </div>
-              <h3 class="spot-name">GLAMDAY STYLE OKINAWA YOMITAN</h3>
             </div>
-            <ul class="spot-features">
-              <li>24/7 heated infinity pool open all year round!</li><li>Warm jacuzzi &amp; free-flow lounge for an adult retreat</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>24/7 heated infinity pool open all year round!</li><li>Warm jacuzzi &amp; free-flow lounge for an adult retreat</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=GLAMDAY%20STYLE%20OKINAWA%20YOMITAN%20Okinawa%20%C2%B7%20Yomitan%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -1013,18 +1261,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="oriental hotel okinawa resort &amp; spa okinawa · nago from ~$69 / person 170m garden pool (heated zone in winter) + indoor pool barrel sauna &amp; 5-type spa baths for total relaxation 5 heated infinity pool &amp; onsen resorts in okinawa worth booking okinawa infinity pool resorts 5">
+          <article class="spot-card" data-search="oriental hotel okinawa resort &amp; spa okinawa · nago from ~$69 / person 170m garden pool (heated zone in winter) + indoor pool barrel sauna &amp; 5-type spa baths for total relaxation 5 heated infinity pool &amp; onsen resorts in okinawa worth booking okinawa infinity pool resorts 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">04</span>
-                <span class="spot-area">Okinawa · Nago</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$69 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261117_04.jpg" alt="Oriental Hotel Okinawa Resort &amp; Spa" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">04</span>
+                  <span class="spot-area">Okinawa · Nago</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$69 / person</span>
+                </div>
+                <h3 class="spot-name">Oriental Hotel Okinawa Resort &amp; Spa</h3>
               </div>
-              <h3 class="spot-name">Oriental Hotel Okinawa Resort &amp; Spa</h3>
             </div>
-            <ul class="spot-features">
-              <li>170m garden pool (heated zone in winter) + indoor pool</li><li>Barrel sauna &amp; 5-type spa baths for total relaxation</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>170m garden pool (heated zone in winter) + indoor pool</li><li>Barrel sauna &amp; 5-type spa baths for total relaxation</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Oriental%20Hotel%20Okinawa%20Resort%20%26%20Spa%20Okinawa%20%C2%B7%20Nago%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -1036,18 +1290,24 @@
             </div>
           </article>
 
-          <article class="spot-card" data-search="hotel breeze bay marina (shigira onsen) okinawa · miyako island from ~$87 / person right in front of miyako blue ocean &amp; tropical vibes adjacent natural hot spring with heated jungle pool! 5 heated infinity pool &amp; onsen resorts in okinawa worth booking okinawa infinity pool resorts 5">
+          <article class="spot-card" data-search="hotel breeze bay marina (shigira onsen) okinawa · miyako island from ~$87 / person right in front of miyako blue ocean &amp; tropical vibes adjacent natural hot spring with heated jungle pool! 5 heated infinity pool &amp; onsen resorts in okinawa worth booking okinawa infinity pool resorts 5 hotels &amp; resorts">
             <div class="spot-header">
-              <div class="spot-meta">
-                <span class="spot-num">05</span>
-                <span class="spot-area">Okinawa · Miyako Island</span>
-                <span class="spot-divider">/</span><span class="spot-price">From ~$87 / person</span>
+              <img class="spot-header-bg" src="assets/spots/20261117_05.jpg" alt="Hotel Breeze Bay Marina (Shigira Onsen)" loading="lazy" decoding="async" style="object-position: center 50%;" />
+              <div class="spot-header-scrim" aria-hidden="true"></div>
+              <div class="spot-header-content">
+                <div class="spot-meta">
+                  <span class="spot-num">05</span>
+                  <span class="spot-area">Okinawa · Miyako Island</span>
+                  <span class="spot-divider">/</span><span class="spot-price">From ~$87 / person</span>
+                </div>
+                <h3 class="spot-name">Hotel Breeze Bay Marina (Shigira Onsen)</h3>
               </div>
-              <h3 class="spot-name">Hotel Breeze Bay Marina (Shigira Onsen)</h3>
             </div>
-            <ul class="spot-features">
-              <li>Right in front of Miyako blue ocean &amp; tropical vibes</li><li>Adjacent natural hot spring with heated jungle pool!</li>
-            </ul>
+            <div class="spot-body">
+              <ul class="spot-features">
+                <li>Right in front of Miyako blue ocean &amp; tropical vibes</li><li>Adjacent natural hot spring with heated jungle pool!</li>
+              </ul>
+            </div>
             <div class="spot-actions">
               <a href="https://www.trip.com/hotels/list?keyword=Hotel%20Breeze%20Bay%20Marina%20(Shigira%20Onsen)%20Okinawa%20%C2%B7%20Miyako%20Island%20Japan" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
                 <span>Check Rates on Trip.com</span>
@@ -1060,7 +1320,11 @@
           </article>
         </div>
       </section>
-    <div class="empty-state" id="emptyState">No matching stays found yet.</div>
+    <div class="empty-state" id="emptyState" aria-live="polite">
+      <p class="empty-state-title" id="emptyStateTitle">No matching stays found yet.</p>
+      <p class="empty-state-hint">Try another keyword (e.g., Kyoto, Tokyo, Onsen, Okinawa).</p>
+      <button type="button" class="empty-btn" id="emptyResetBtn">Clear Search</button>
+    </div>
   </main>
 
   <footer class="footer">
@@ -1071,16 +1335,43 @@
 
   <script>
     (function() {
+      var searchForm = document.getElementById('searchForm');
       var searchInput = document.getElementById('searchInput');
+      var searchClear = document.getElementById('searchClear');
+      var searchStatus = document.getElementById('searchStatus');
+      var indexBar = document.getElementById('indexBar');
       var catButtons = document.querySelectorAll('.filter-btn');
       var postGroups = document.querySelectorAll('.post-section');
       var dateChips = document.querySelectorAll('.index-pill');
       var emptyState = document.getElementById('emptyState');
+      var emptyStateTitle = document.getElementById('emptyStateTitle');
+      var emptyResetBtn = document.getElementById('emptyResetBtn');
       var currentCat = 'all';
 
+      function normalizeSearch(str) {
+        var s = String(str || '');
+        if (typeof s.normalize === 'function') s = s.normalize('NFKC');
+        return s.toLowerCase().trim();
+      }
+
+      function matchesTokens(card, tokens) {
+        if (!tokens.length) return true;
+        var blob = card.getAttribute('data-search') || '';
+        for (var i = 0; i < tokens.length; i++) {
+          if (blob.indexOf(tokens[i]) === -1) return false;
+        }
+        return true;
+      }
+
       function applyFilter() {
-        var q = (searchInput.value || '').trim().toLowerCase();
+        var rawQ = (searchInput.value || '').trim();
+        var qNorm = normalizeSearch(rawQ);
+        var tokens = qNorm ? qNorm.split(/[\s\u3000]+/).filter(Boolean) : [];
         var visibleGroupCount = 0;
+        var visibleSpotCount = 0;
+
+        searchClear.hidden = !rawQ;
+        if (indexBar) indexBar.style.display = rawQ ? 'none' : '';
 
         postGroups.forEach(function(group) {
           var gCat = group.getAttribute('data-category');
@@ -1092,10 +1383,10 @@
           var cards = group.querySelectorAll('.spot-card');
           var visibleCards = 0;
           cards.forEach(function(card) {
-            var blob = card.getAttribute('data-search') || '';
-            if (!q || blob.indexOf(q) !== -1) {
+            if (matchesTokens(card, tokens)) {
               card.style.display = '';
               visibleCards++;
+              visibleSpotCount++;
             } else {
               card.style.display = 'none';
             }
@@ -1113,10 +1404,60 @@
           chip.style.display = (currentCat === 'all' || cCat === currentCat) ? '' : 'none';
         });
 
-        emptyState.style.display = (visibleGroupCount === 0) ? 'block' : 'none';
+        if (rawQ) {
+          searchStatus.hidden = false;
+          searchStatus.innerHTML = '';
+          var span = document.createElement('span');
+          span.textContent = 'Results for "' + rawQ + '": ' + visibleSpotCount;
+          var clrBtn = document.createElement('button');
+          clrBtn.type = 'button';
+          clrBtn.className = 'search-status-reset';
+          clrBtn.textContent = 'Clear';
+          clrBtn.addEventListener('click', resetSearch);
+          searchStatus.appendChild(span);
+          searchStatus.appendChild(clrBtn);
+        } else {
+          searchStatus.hidden = true;
+          searchStatus.innerHTML = '';
+        }
+
+        if (visibleGroupCount === 0) {
+          emptyState.style.display = 'block';
+          emptyStateTitle.textContent = rawQ
+            ? 'No stays matching "' + rawQ + '" were found.'
+            : 'No matching stays found yet.';
+        } else {
+          emptyState.style.display = 'none';
+        }
+      }
+
+      function resetSearch() {
+        searchInput.value = '';
+        currentCat = 'all';
+        catButtons.forEach(function(b) {
+          b.classList.toggle('active', b.getAttribute('data-cat') === 'all');
+        });
+        applyFilter();
+        searchInput.focus();
       }
 
       searchInput.addEventListener('input', applyFilter);
+      searchInput.addEventListener('change', applyFilter);
+      searchInput.addEventListener('search', applyFilter);
+      searchInput.addEventListener('compositionend', applyFilter);
+      searchInput.addEventListener('keyup', applyFilter);
+      searchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        applyFilter();
+        searchInput.blur();
+      });
+      searchClear.addEventListener('click', function() {
+        searchInput.value = '';
+        applyFilter();
+        searchInput.focus();
+      });
+      emptyResetBtn.addEventListener('click', resetSearch);
+
       catButtons.forEach(function(btn) {
         btn.addEventListener('click', function() {
           catButtons.forEach(function(b) { b.classList.remove('active'); });
