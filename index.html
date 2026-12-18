@@ -112,6 +112,57 @@
     color: var(--gray-mid);
     line-height: 1.6;
   }
+  .hero-biz {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 22px;
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--black);
+  }
+  .hero-biz-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .hero-biz-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+  .hero-biz-title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .hero-biz-arrow {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .hero-biz-arrow svg {
+    width: 12px;
+    height: 12px;
+  }
+  .hero-biz:hover .hero-biz-arrow {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+    transform: translateX(2px);
+  }
 
   /* Controls: Search & Filter */
   .controls {
@@ -610,6 +661,13 @@
     <p class="hero-eyebrow">Official Curated Stays</p>
     <h1 class="hero-title">まかせ厳選宿アーカイブ</h1>
     <p class="hero-desc">TikTokの投稿でご紹介したホテル・温泉宿・グランピングの予約一覧です。各施設の空室状況・料金プランを楽天トラベルで直接ご確認いただけます。</p>
+    <a href="business/" class="hero-biz">
+      <span class="hero-biz-text">
+        <span class="hero-biz-eyebrow">For Shops &amp; Stays</span>
+        <span class="hero-biz-title">お店・宿のSNS投稿、つくります</span>
+      </span>
+      <span class="hero-biz-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></span>
+    </a>
   </section>
 
   <section class="controls">
