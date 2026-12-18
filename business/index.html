@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>お店・宿の方へ｜投稿づくりのご案内 - MAKASE</title>
+<meta name="description" content="関西のお店・宿のTikTok・Instagram投稿（カルーセル・リール動画）をつくります。料金・作例・ご依頼の流れ。" />
+<style>
+  :root {
+    --white: #ffffff;
+    --bg-sub: #f5f5f7;
+    --black: #111111;
+    --gray-dark: #424245;
+    --gray-mid: #86868b;
+    --border: #e5e5ea;
+    --orange: #cc7a00;
+    --orange-soft: #fff6e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    letter-spacing: -0.005em;
+    padding-bottom: 64px;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  .global-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .global-nav-inner {
+    max-width: 760px; margin: 0 auto; height: 52px; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; letter-spacing: 0.08em; }
+  .brand-bar { width: 14px; height: 3px; background: var(--orange); display: inline-block; }
+  .nav-link {
+    font-size: 12px; font-weight: 600; border: 1px solid var(--black);
+    padding: 5px 12px; border-radius: 980px; transition: all 0.2s ease;
+  }
+  .nav-link:hover { background: var(--black); color: var(--white); }
+
+  .hero { padding: 44px 0 28px; }
+  .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--orange); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .hero-title {
+    font-size: clamp(26px, 6vw, 36px); font-weight: 700; line-height: 1.3;
+    letter-spacing: -0.025em; margin-bottom: 14px;
+  }
+  .hero-desc { font-size: 14px; color: var(--gray-dark); }
+  .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 13px 22px; border-radius: 10px; background: var(--orange); color: var(--white);
+    font-size: 14px; font-weight: 700; transition: opacity 0.18s ease;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 18px; border-radius: 10px; border: 1px solid var(--border);
+    font-size: 13px; font-weight: 600; transition: border-color 0.18s ease;
+  }
+  .btn-secondary:hover { border-color: var(--black); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin-top: 28px;
+  }
+  .stat { background: var(--bg-sub); border-radius: 12px; padding: 14px 12px; }
+  .stat-num { font-size: clamp(18px, 4.6vw, 24px); font-weight: 700; color: var(--black); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .stat-label { font-size: 11px; color: var(--gray-mid); margin-top: 4px; line-height: 1.4; }
+  .stats-note { font-size: 11px; color: var(--gray-mid); margin-top: 8px; }
+
+  section.block { padding: 40px 0; border-top: 1px solid var(--border); scroll-margin-top: 52px; }
+  .block-head { margin-bottom: 22px; padding-left: 14px; border-left: 3px solid var(--orange); }
+  .block-title { font-size: clamp(19px, 4vw, 23px); font-weight: 700; line-height: 1.4; }
+  .block-lead { font-size: 13px; color: var(--gray-mid); margin-top: 4px; }
+
+  .menu-list { display: grid; gap: 14px; }
+  @media (min-width: 600px) { .menu-list { grid-template-columns: 1fr 1fr; } }
+  .menu-card { border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .menu-tag { font-size: 11px; font-weight: 700; color: var(--orange); letter-spacing: 0.08em; margin-bottom: 4px; }
+  .menu-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .menu-desc { font-size: 13.5px; color: var(--gray-dark); }
+
+  .works-group { margin-bottom: 26px; }
+  .works-group:last-child { margin-bottom: 0; }
+  .works-label { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .works { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .work { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--white); }
+  .work img { display: block; width: 100%; height: auto; background: #1c1c1e; }
+  .work.row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 38%) 1fr; }
+  .work.row img { height: 100%; object-fit: cover; }
+  @media (min-width: 600px) { .work.row { grid-template-columns: 170px 1fr; } .work.row .work-body { padding: 20px 22px; } }
+  .work-body { padding: 14px; }
+  .work-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+  .work-meta { font-size: 11.5px; color: var(--gray-mid); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .work-desc { font-size: 12.5px; color: var(--gray-dark); margin-top: 10px; line-height: 1.65; }
+  .work-credit { font-size: 10.5px; color: var(--gray-mid); margin-top: 10px; line-height: 1.5; }
+
+  .num-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px 14px 12px; display: flex; flex-direction: column; }
+  .num-card-tag { font-size: 10.5px; font-weight: 700; color: var(--orange); letter-spacing: 0.06em; }
+  .num-card-title { font-size: 13px; font-weight: 700; line-height: 1.45; margin-top: 4px; flex: 1; }
+  .num-card-figs { display: flex; gap: 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .fig-num { font-size: clamp(17px, 4.6vw, 22px); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .fig-num.accent { color: var(--orange); }
+  .fig-label { font-size: 10.5px; color: var(--gray-mid); }
+  .num-card-date { font-size: 10.5px; color: var(--gray-mid); margin-top: 8px; }
+  .works-note { font-size: 11px; color: var(--gray-mid); margin-top: 10px; line-height: 1.6; }
+  .works-note a { color: var(--orange); font-weight: 600; }
+
+  .price-sub { font-size: 14px; font-weight: 700; margin: 4px 0 12px; }
+  .price-list { display: grid; gap: 12px; margin-bottom: 30px; }
+  .price-row { border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .price-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .price-row-name { font-size: 16px; font-weight: 700; }
+  .price-row-price { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price-row-price small { font-size: 12px; font-weight: 600; color: var(--gray-mid); margin-left: 2px; }
+  .trial {
+    display: inline-block; margin-top: 8px; background: var(--orange-soft); color: var(--orange);
+    font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 980px;
+  }
+  .price-detail { list-style: none; margin-top: 12px; display: grid; gap: 5px; }
+  .price-detail li { position: relative; padding-left: 14px; font-size: 13px; color: var(--gray-dark); }
+  .price-detail li::before {
+    content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 1.5px; background: var(--orange);
+  }
+
+  .plans { display: grid; gap: 12px; margin-bottom: 30px; }
+  @media (min-width: 640px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+  .plan { border: 1px solid var(--border); border-radius: 16px; padding: 20px 18px; position: relative; }
+  .plan.recommend { border: 2px solid var(--orange); }
+  .plan-badge {
+    position: absolute; top: -11px; left: 16px; background: var(--orange); color: var(--white);
+    font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 980px;
+  }
+  .plan-name { font-size: 15px; font-weight: 700; }
+  .plan-price { font-size: 26px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .plan-price small { font-size: 12px; font-weight: 600; color: var(--gray-mid); margin-left: 2px; }
+  .plan-items { font-size: 13.5px; color: var(--gray-dark); margin-top: 8px; }
+  .plan-save { font-size: 12px; color: var(--orange); font-weight: 700; margin-top: 8px; }
+
+  .options { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .option { display: flex; justify-content: space-between; gap: 12px; padding: 13px 18px; font-size: 13.5px; }
+  .option + .option { border-top: 1px solid var(--border); }
+  .option span:last-child { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tax-note { font-size: 12px; color: var(--gray-mid); margin-top: 12px; }
+
+  .steps { list-style: none; counter-reset: step; display: grid; gap: 12px; }
+  .steps li {
+    counter-increment: step; position: relative; padding: 14px 18px 14px 58px;
+    background: var(--bg-sub); border-radius: 12px; font-size: 13.5px; color: var(--gray-dark);
+  }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 18px; top: 13px;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--black); color: var(--white);
+    font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .steps li strong { display: block; color: var(--black); font-size: 14.5px; margin-bottom: 2px; }
+
+  .faq details { border-bottom: 1px solid var(--border); }
+  .faq details:first-child { border-top: 1px solid var(--border); }
+  .faq summary {
+    list-style: none; cursor: pointer; padding: 16px 32px 16px 0; position: relative;
+    font-size: 14.5px; font-weight: 700;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; position: absolute; right: 4px; top: 13px; font-size: 20px; font-weight: 400; color: var(--gray-mid);
+  }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq p { font-size: 13.5px; color: var(--gray-dark); padding: 0 0 16px; }
+
+  .contact { background: var(--bg-sub); border-radius: 18px; padding: 28px 22px; text-align: center; }
+  .contact-title { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+  .contact-desc { font-size: 13.5px; color: var(--gray-dark); margin-bottom: 18px; }
+  .contact-note { font-size: 11.5px; color: var(--gray-mid); margin-top: 12px; }
+
+  .footer {
+    max-width: 760px; margin: 48px auto 0; padding: 24px 20px 0;
+    border-top: 1px solid var(--border); font-size: 11.5px; color: var(--gray-mid);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .footer a { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <header class="global-nav">
+    <div class="global-nav-inner">
+      <a href="https://makase-travel.github.io/makase-map/" class="brand">
+        <span class="brand-bar"></span>
+        <span>MAKASE</span>
+      </a>
+      <a href="#contact" class="nav-link">相談する（無料）</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">For Shops &amp; Stays</p>
+      <h1 class="hero-title">関西のお店・宿の<br />SNS投稿、つくります</h1>
+      <p class="hero-desc">TikTok「マカセ｜大阪発 週末おでかけと宿」で、関西の宿やおでかけ先を毎日19時に紹介しています。同じつくり方で、お店や宿のカルーセル投稿とリール動画をおつくりします。写真をお送りいただくだけで、そのまま投稿できる形でお渡しします。</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">まずは無料で相談する <span aria-hidden="true">&rarr;</span></a>
+        <a href="#price" class="btn-secondary">料金を見る</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">約14万回</div><div class="stat-label">TikTokの累計再生</div></div>
+        <div class="stat"><div class="stat-num">5.1万回</div><div class="stat-label">いちばん見られた1本</div></div>
+        <div class="stat"><div class="stat-num">毎日19時</div><div class="stat-label">投稿を続けています</div></div>
+      </div>
+      <p class="stats-note">※2026年12月18日時点のTikTok「@makase_travel」の数字です。</p>
+    </section>
+
+    <section class="block" id="service">
+      <div class="block-head">
+        <h2 class="block-title">つくれるもの</h2>
+        <p class="block-lead">TikTokとInstagramのどちらにも使えるサイズでお渡しします。</p>
+      </div>
+      <div class="menu-list">
+        <div class="menu-card">
+          <p class="menu-tag">CAROUSEL</p>
+          <h3 class="menu-name">カルーセル投稿</h3>
+          <p class="menu-desc">横にめくって見る写真の投稿です。表紙のひと言から最後の1枚まで、構成・文章・デザインをまとめてつくります。投稿文とハッシュタグもお付けします。</p>
+        </div>
+        <div class="menu-card">
+          <p class="menu-tag">REEL</p>
+          <h3 class="menu-name">リール動画</h3>
+          <p class="menu-desc">15〜30秒の縦型の動画です。お店の写真や動画から、テロップ・BGM・効果音を入れて仕上げます。投稿文もお付けします。撮影はスマホで大丈夫です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="works">
+      <div class="block-head">
+        <h2 class="block-title">これまでの投稿</h2>
+        <p class="block-lead">自分のTikTokアカウントで出した投稿の一部です。</p>
+      </div>
+      <div class="works-group">
+        <p class="works-label">リール動画</p>
+        <div class="works">
+          <div class="work row">
+            <img src="assets/work_reel_2000yen_3.jpg" alt="リールの場面：地図の上を電車が走り、大阪から播州赤穂まで2,220円" width="540" height="960" loading="lazy" />
+            <div class="work-body">
+              <p class="work-title">大阪から電車で片道2,000円、どこまで行ける？</p>
+              <p class="work-meta">2026年12月19日公開</p>
+              <p class="work-desc">地図の上を電車が進み、行き先ごとの電車代を切符の形で見せていくリールです。地図や切符の動きも、こちらでつくっています。</p>
+              <p class="work-credit">地図：国土地理院の標高データをもとに作成</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="works-group">
+        <p class="works-label">カルーセル投稿</p>
+        <div class="works">
+          <div class="num-card">
+            <p class="num-card-tag">7枚</p>
+            <p class="num-card-title">関西 年越し＆初日の出スポット5選</p>
+            <div class="num-card-figs">
+              <div><div class="fig-num accent">1万回</div><div class="fig-label">再生</div></div>
+              <div><div class="fig-num">71</div><div class="fig-label">保存</div></div>
+            </div>
+            <p class="num-card-date">2026年12月5日投稿</p>
+          </div>
+          <div class="num-card">
+            <p class="num-card-tag">7枚</p>
+            <p class="num-card-title">建築が美しい関西の美術館5選</p>
+            <div class="num-card-figs">
+              <div><div class="fig-num accent">4,840回</div><div class="fig-label">再生</div></div>
+              <div><div class="fig-num">149</div><div class="fig-label">保存</div></div>
+            </div>
+            <p class="num-card-date">2026年11月23日投稿</p>
+          </div>
+        </div>
+        <p class="works-note">※数字は2026年12月18日時点です。「保存」は、あとで見返すために保存した人の数です。<br />投稿そのものは、TikTokの <a href="https://www.tiktok.com/@makase_travel" target="_blank" rel="noopener noreferrer">@makase_travel</a> で見られます。</p>
+      </div>
+    </section>
+
+    <section class="block" id="price">
+      <div class="block-head">
+        <h2 class="block-title">料金</h2>
+        <p class="block-lead">はじめての方は、お試し価格で1本ずつ頼めます。</p>
+      </div>
+
+      <p class="price-sub">1本ずつ頼む</p>
+      <div class="price-list">
+        <div class="price-row">
+          <div class="price-row-head">
+            <span class="price-row-name">カルーセル投稿 1本</span>
+            <span class="price-row-price">3,000<small>円</small></span>
+          </div>
+          <span class="trial">初回お試し 1,500円</span>
+          <ul class="price-detail">
+            <li>7枚まで（表紙・中身・まとめ）</li>
+            <li>構成・文章・デザイン・投稿文・ハッシュタグ込み</li>
+            <li>修正2回まで／お届けは約5日</li>
+          </ul>
+        </div>
+        <div class="price-row">
+          <div class="price-row-head">
+            <span class="price-row-name">リール動画 1本</span>
+            <span class="price-row-price">5,000<small>円</small></span>
+          </div>
+          <span class="trial">初回お試し 2,000円</span>
+          <ul class="price-detail">
+            <li>15〜30秒・お店の写真や動画からつくります</li>
+            <li>構成・テロップ・BGM・効果音・投稿文込み</li>
+            <li>修正2回まで／お届けは約5日</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="price-sub">毎月まとめて頼む</p>
+      <div class="plans">
+        <div class="plan">
+          <p class="plan-name">ライト</p>
+          <p class="plan-price">10,000<small>円／月</small></p>
+          <p class="plan-items">カルーセル 月4本</p>
+          <p class="plan-save">1本ずつより2,000円お得</p>
+        </div>
+        <div class="plan recommend">
+          <span class="plan-badge">おすすめ</span>
+          <p class="plan-name">スタンダード</p>
+          <p class="plan-price">18,000<small>円／月</small></p>
+          <p class="plan-items">カルーセル 月4本<br />リール 月2本</p>
+          <p class="plan-save">1本ずつより4,000円お得</p>
+        </div>
+        <div class="plan">
+          <p class="plan-name">しっかり</p>
+          <p class="plan-price">30,000<small>円／月</small></p>
+          <p class="plan-items">カルーセル 月8本<br />リール 月4本</p>
+          <p class="plan-save">1本ずつより14,000円お得</p>
+        </div>
+      </div>
+
+      <p class="price-sub">オプション</p>
+      <div class="options">
+        <div class="option"><span>1枚追加（カルーセル）</span><span>+300円</span></div>
+        <div class="option"><span>英語版（訪日のお客さま向け）</span><span>+1,000円／本</span></div>
+        <div class="option"><span>お急ぎ（48時間でお届け）</span><span>+1,000円</span></div>
+        <div class="option"><span>3回目からの修正</span><span>+500円／回</span></div>
+      </div>
+      <p class="tax-note">※表示はすべて税込です。初回お試しは1店舗につき1回ずつです。</p>
+    </section>
+
+    <section class="block" id="flow">
+      <div class="block-head">
+        <h2 class="block-title">ご依頼の流れ</h2>
+      </div>
+      <ol class="steps">
+        <li><strong>フォームから相談（無料）</strong>お店の名前と、頼みたいことを送ってください。</li>
+        <li><strong>内容のすり合わせ</strong>伝えたいこと・雰囲気・使う写真を確認します。</li>
+        <li><strong>お試しで1本つくる</strong>約5日でたたき台をお送りします。</li>
+        <li><strong>確認・修正</strong>2回まで無料で直します。</li>
+        <li><strong>お届け</strong>画像・動画と投稿文を、そのまま投稿できる形でお渡しします。</li>
+        <li><strong>気に入ったら月額へ</strong>毎月決まった本数をお届けします。</li>
+      </ol>
+    </section>
+
+    <section class="block faq" id="faq">
+      <div class="block-head">
+        <h2 class="block-title">よくある質問</h2>
+      </div>
+      <details>
+        <summary>撮影もしてもらえますか？</summary>
+        <p>今は撮影はお受けしていません。スマホで撮った写真や動画をお送りいただければ、それを使ってつくります。</p>
+      </details>
+      <details>
+        <summary>投稿まで代わりにしてもらえますか？</summary>
+        <p>今は投稿の代行はしていません。画像・動画・投稿文をそろえてお渡しするので、お店のアカウントからそのまま投稿できます。</p>
+      </details>
+      <details>
+        <summary>支払い方法は？</summary>
+        <p>銀行振込です。1本ずつのご依頼はお届けから1週間以内、月額プランは毎月はじめに前払いでお願いしています。</p>
+      </details>
+      <details>
+        <summary>月額プランはいつでもやめられますか？</summary>
+        <p>1か月ごとのお申し込みです。次の月をお休みする場合は、前の月の終わりまでにご連絡ください。</p>
+      </details>
+      <details>
+        <summary>インボイス（適格請求書）は出せますか？</summary>
+        <p>インボイスの発行はしていません。請求書・領収書はお出しします。</p>
+      </details>
+      <details>
+        <summary>動画の音楽はどうなりますか？</summary>
+        <p>商用で使ってよい音源だけを使います。TikTokのビジネスアカウントなどで使える音楽が限られる場合は、BGMなしでお渡しすることもできます。</p>
+      </details>
+      <details>
+        <summary>関西以外のお店でも頼めますか？</summary>
+        <p>やりとりはすべてオンラインなので、どこからでもご相談いただけます。とくに関西のお店・宿が得意です。</p>
+      </details>
+    </section>
+
+    <section class="block" id="contact">
+      <div class="contact">
+        <p class="eyebrow">Contact</p>
+        <h2 class="contact-title">まずは無料で相談する</h2>
+        <p class="contact-desc">フォームに、お店の名前と頼みたいことを書いて送ってください。2日以内にお返事します。</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfqWHWC2ASyI2zFaxzpJcO6f9EaXSzQAdpE8dRPaPdH3TfQ2g/viewform" target="_blank" rel="noopener noreferrer" class="btn-primary">相談フォームを開く <span aria-hidden="true">&rarr;</span></a>
+        <p class="contact-note">ご相談だけでも大丈夫です。無理な営業はしません。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>運営：MAKASE（個人で運営しています）</p>
+    <p>TikTok：<a href="https://www.tiktok.com/@makase_travel" target="_blank" rel="noopener noreferrer">@makase_travel</a>　｜　<a href="https://makase-travel.github.io/makase-map/">紹介した宿の一覧</a></p>
+    <p>&copy; 2026 MAKASE</p>
+  </footer>
+</body>
+</html>
